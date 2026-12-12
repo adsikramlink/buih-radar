@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buih Radar — pre-token protocols by implied value</title>
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<header>
+  <div class="sonar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div>
+    <h1>BUIH RADAR</h1>
+    <p class="sub">Protocols that record <b>no token yet</b>, ranked by what that token would be worth
+    if their record stayed as it is. Implied value = TVL × category multiple × momentum × seasoning × breadth.</p>
+    <p class="meta" id="meta"></p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, chain, category…">
+  <select id="cat"><option value="all">All categories</option></select>
+  <select id="risk"><option value="all">All risk tiers</option><option>Established</option><option>Watch</option><option>Early</option></select>
+  <label class="chk"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+  <select id="sort"><option value="implied_value_usd">Sort: implied value</option>
+    <option value="tvl_usd">Sort: TVL</option><option value="change_7d">Sort: 7d change</option>
+    <option value="age_days">Sort: age</option></select>
+  <span id="count"></span>
+</section>
+<main>
+  <table><thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Implied value</th>
+  <th>TVL</th><th>7d</th><th>Age</th><th>Chains</th><th>Tier</th></tr></thead>
+  <tbody id="rows"></tbody></table>
+  <aside id="detail"></aside>
+</main>
+<footer>Model: category multiple is the median mcap/TVL of live-token protocols in that category in the
+sealed DefiLlama snapshot, shrunk toward the global median. Momentum from 7d TVL change; seasoning rewards
+protocols that have run long with no token; breadth counts chains. Live-token protocols are set aside, never
+ranked. This is an implied-value claim, not a prediction that a token will be issued.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body></html>
